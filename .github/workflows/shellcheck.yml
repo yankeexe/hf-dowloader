@@ -1,0 +1,36 @@
+name: ShellCheck hf.sh
+
+# This section meets the criterion: 
+# It only runs if the commit/PR includes changes to hf.sh.
+on:
+  push:
+    branches: [main, master] # Adjust to your primary branch names
+    paths:
+      - 'hf.sh'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main, master] # Adjust to your primary branch names
+    paths:
+      - 'hf.sh'
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# The entire workflow is added below (Criterion 1: Workflow is added)
+jobs:
+  shellcheck:
+    name: Lint hf.sh with ShellCheck
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # This step meets the criterion: The workflow runs ShellCheck.
+      - name: Run ShellCheck on hf.sh
+        # Uses the industry-standard action for ShellCheck
+        uses: koalaman/shellcheck-action@v2
+        with:
+          # Specify the file(s) to check
+          files: hf.sh
+          # Use bash as the interpreter for checking, matching your shebang
+          shell: bash

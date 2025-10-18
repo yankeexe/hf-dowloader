@@ -100,12 +100,15 @@ for file in files:
 with open(url_list_file, 'w') as f:
     for file in filtered_files:
         url = base_url.format(repo_name=repo_name,file=file)
-        f.write(f'{url}\n')
-        f.write(f'  out={file}\n\n')  # ← critical: tells aria2c what to name the file
+        # FIX: Changed f-string to .format() for compatibility (f'{url}\n')
+        f.write('{url}\n'.format(url=url))
+        # FIX: Changed f-string to .format() for compatibility (f'  out={file}\n\n')
+        f.write('  out={file}\n\n'.format(file=file))  # ← critical: tells aria2c what to name the file
 
 if exclude_patterns:
     excluded_count = len(files) - len(filtered_files)
-    print(f'✅ Excluded {excluded_count} files matching patterns: {exclude_patterns}')
+    # FIX: Changed f-string to .format() for compatibility
+    print('✅ Excluded {count} files matching patterns: {patterns}'.format(count=excluded_count, patterns=exclude_patterns))
 """
 
 handle_interaction(){
