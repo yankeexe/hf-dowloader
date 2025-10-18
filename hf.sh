@@ -1,5 +1,40 @@
 #!/bin/bash
 
+# ==============================================================================
+# DEPENDENCY CHECK
+# Checks if required command-line utilities are installed.
+# ==============================================================================
+
+check_binary() {
+  local binary=$1
+  local install_tip=$2
+
+  if ! command -v "$binary" &> /dev/null; then
+    echo "❌ ERROR: Required command '$binary' is missing." >&2
+    echo "   Please install it. Installation hint:" >&2
+    echo "   $install_tip" >&2
+    MISSING_BINARIES_COUNT=$((MISSING_BINARIES_COUNT + 1))
+  fi
+}
+
+MISSING_BINARIES_COUNT=0
+
+echo "🔎 Checking required dependencies..."
+check_binary "aria2c" "Installation: The official website is https://aria2.github.io/. Use your OS package manager (e.g., sudo apt install aria2). Or brew install aria2 for Mac."
+check_binary "fzf" "Installation: See the GitHub page for options: https://github.com/junegunn/fzf#installation. Use 'brew install fzf' (macOS) or your package manager."
+check_binary "awk" "Installation: Awk is a standard UNIX utility. If missing, install 'gawk' (e.g., sudo apt install gawk)."
+
+if [[ $MISSING_BINARIES_COUNT -gt 0 ]]; then
+    echo "" >&2
+    echo "🛑 FAIL: $MISSING_BINARIES_COUNT required binaries are missing. Exiting with code 1." >&2
+    exit 1
+fi
+echo "✅ All required dependencies found."
+echo ""
+# ==============================================================================
+# END DEPENDENCY CHECK
+# ==============================================================================
+
 show_help() {
   cat <<EOF
 Usage: $(basename "$0") repo_name [OPTIONS]
